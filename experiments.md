@@ -12,26 +12,24 @@
 
 ## exp_001 — RF par défaut
 
-- **Date** (facultative) : YYYY-MM-DD HH:MM
+- **Date** (facultative) : 2026-12-01 11:00
 - **Configuration** : default
 - **Hyperparamètres** : tous par défaut, `n_jobs=-1`, `random_state=42`
 - **Test interne** :
-  - F1 macro : …
-  - ROC-AUC : …
-- **Verdict** : …
-
+  - F1 macro : 0.5160
+  - ROC-AUC : 0.7193
+- **Verdict** : Bat la baseline triviale (`DummyClassifier`), mais le F1 macro reste faible à cause du déséquilibre des classes (les défauts sont sous-détectés).
 ---
 
-## exp_002 — RF balanced (TODO — remplis avec ta config)
+## exp_002 — RF balanced
 
-- **Date** (facultative) :
-- **Configuration** :
-- **Hyperparamètres** :
+- **Date** (facultative) : 2026-12-01 11:00
+- **Configuration** : balanced
+- **Hyperparamètres** : `n_estimators=200`, `max_depth=10`, `min_samples_leaf=10`, `class_weight="balanced"`, `n_jobs=-1`, `random_state=42`
 - **Test interne** :
-  - F1 macro :
-  - ROC-AUC :
-- **Verdict** :
-
+  - F1 macro : 0.6174
+  - ROC-AUC : 0.744
+- **Verdict** : **Modèle retenu.** Gain de +10 points sur le F1 macro et meilleure discrimination (ROC-AUC) grâce au rééquilibrage des classes et au bridage de la profondeur.
 ---
 
 ## exp_003 — (TODO — ta variante ou mission étoile ⭐ si tu y vas)
@@ -50,7 +48,48 @@
 ### Sortie console complète de `python src/evaluate.py --update-meta`
 
 ```text
-(colle ici)
+{
+  "f1_macro": 0.6093,
+  "f1_default": 0.4308,
+  "roc_auc": 0.7363,
+  "confusion_matrix": [
+    [
+      3443,
+      1454
+    ],
+    [
+      401,
+      702
+    ]
+  ],
+  "classification_report": {
+    "Remboursé": {
+      "precision": 0.895681581685744,
+      "recall": 0.703083520522769,
+      "f1-score": 0.7877817183388628,
+      "support": 4897.0
+    },
+    "Défaut": {
+      "precision": 0.32560296846011133,
+      "recall": 0.6364460562103355,
+      "f1-score": 0.43080699601104633,
+      "support": 1103.0
+    },
+    "accuracy": 0.6908333333333333,
+    "macro avg": {
+      "precision": 0.6106422750729277,
+      "recall": 0.6697647883665523,
+      "f1-score": 0.6092943571749545,
+      "support": 6000.0
+    },
+    "weighted avg": {
+      "precision": 0.7908821299544319,
+      "recall": 0.6908333333333333,
+      "f1-score": 0.7221578652175992,
+      "support": 6000.0
+    }
+  }
+}
 ```
 
 - **Date** : YYYY-MM-DD HH:MM
