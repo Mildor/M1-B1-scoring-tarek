@@ -90,22 +90,24 @@
     }
   }
 }
+
+Updated models/pyrenex_risk_v2.json with metrics_holdout.
 ```
 
-- **Date** : YYYY-MM-DD HH:MM
-- **Expérience retenue** : exp_NNN
+- **Date** : 2026-12-01 11:18
+- **Expérience retenue** : exp_002
 - **Modèle persisté** : `models/pyrenex_risk_v2.joblib`
-- **Données holdout** : `data/lending_club_holdout.csv` (sha256 …, n=…)
+- **Données holdout** : `data/lending_club_holdout.csv` (sha256 d2da093bee40024b196e73a0d2d763193782f947e3d60552a3d7bbad0bd944e3, n=6000)
 - **Métriques** :
-  - F1 macro : …
-  - F1 défaut : …
-  - ROC-AUC : …
-  - Recall défaut : …
+  - F1 macro : 0.6093
+  - F1 défaut : 0.4308
+  - ROC-AUC : 0.7363
+  - Recall défaut : 0.6364 (63,6 %)
 - **Matrice de confusion** :
 
 |  | Pred Fully Paid | Pred Charged Off |
 |---|---|---|
-| **Vrai Fully Paid** | … | … |
-| **Vrai Charged Off** | … | … |
+| **Vrai Fully Paid** | 3443 | 1454 |
+| **Vrai Charged Off** | 401 | 702 |
 
 - **Comparaison baseline 2017** : (cf. `verdict.md`)
