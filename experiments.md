@@ -30,11 +30,6 @@
   - F1 macro : 0.6174
   - ROC-AUC : 0.744
 - **Verdict** : **Modèle retenu.** Gain de +10 points sur le F1 macro et meilleure discrimination (ROC-AUC) grâce au rééquilibrage des classes et au bridage de la profondeur.
----
-
-## exp_003 — (TODO — ta variante ou mission étoile ⭐ si tu y vas)
-
-- ...
 
 ---
 

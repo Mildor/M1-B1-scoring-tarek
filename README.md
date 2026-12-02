@@ -144,3 +144,41 @@ Tu les obtiens sans travail supplémentaire.
 5. Demande de l'aide, **à l'oral ou par écrit** dans le fil Discord du brief :
    les deux se valent. Par écrit, colle la commande lancée et le message
    d'erreur complet.
+
+## Reproduction
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python src/train.py --config balanced
+```
+
+## Preuves de validation
+
+### Preuve 1 — Comparaison Baseline 2017 vs v2
+
+*(Note : les périmètres d'évaluation de 2017 et du holdout actuel diffèrent ; la comparaison ci-dessous est donc indicative).*
+
+| Métrique | baseline 2017 (test 2017, chiffres de son README) | v2 (holdout) | Variation |
+| :--- | :---: | :---: | :---: |
+| F1 macro | 0.5018 | **0.6093** | +0.1075 pt |
+| ROC-AUC | 0.7296 | **0.7363** | +0.0067 pt |
+| Rappel défaut | 0.05 (5,0 %) | **0.6364** (63,6 %) | **+58,6 pts** |
+| Précision défaut | 0.61 (61,0 %) | **0.3256** (32,6 %) | -28,4 pts |
+
+### Preuve 2 — Contract test
+
+```text
+Contract test OK — shapes valides, probas dans [0,1], stabilité confirmée.
+Robustesse OK — modalités inconnues, valeurs manquantes et colonnes dans le désordre acceptées.
+Anti-fuite OK — cible hors des features, prétraitement appris sur le train interne seul.
+```
+
+* **Robustesse :** Protège l'API en production contre les plantages face à des données brutes dégradées (catégories inconnues, valeurs manquantes ou colonnes dans le désordre).
+* **Anti-fuite :** Protège la validité des métriques en garantissant que le prétraitement a été calibré uniquement sur le train interne (80 %), sans fuite depuis le test interne ni le holdout.
+
+### Preuve 3 — Empreinte du modèle committé (`models/pyrenex_risk_v2.joblib`)
+
+```text
+3348694 afbc611b7888f302b6334de7ca502c135850a3237532b1ed8bd323fc6753f393
+```
