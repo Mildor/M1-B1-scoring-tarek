@@ -173,7 +173,7 @@ if __name__ == "__main__":
     #    attend les features uniquement, pas la cible.
 
     expected_first_proba: list[float] | None = (
-        None  # TODO — colle ici les 2 floats du print
+        [0.7792868515654575, 0.22071314843454132]
     )
 
     if expected_first_proba is None:
